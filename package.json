@@ -1,0 +1,13 @@
+{
+  "name": "lnhs-lost-found",
+  "private": true,
+  "description": "Lawaan NHS Lost & Found. Used by the hosting service to install and start the backend.",
+  "scripts": {
+    "build": "npm ci --prefix backend",
+    "prestart": "npm run seed:admin --prefix backend || echo Admin setup skipped",
+    "start": "npm start --prefix backend"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

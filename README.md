@@ -9,7 +9,7 @@ The database is **SQLite**: one file, nothing to install besides Node.js.
 
 ## First-time setup
 
-1. Install **Node.js 18 or newer** (https://nodejs.org).
+1. Install **Node.js 22 or newer** (https://nodejs.org).
 2. In a terminal:
    ```
    cd backend
@@ -114,3 +114,25 @@ npm run test:logic    # the matching rules
 ```
 
 The optional approval email needs `EMAIL_USER` and `EMAIL_PASS` (a Gmail "app password") in `.env`.
+
+## Putting it online (Railway, free plan)
+
+1. Sign in at https://railway.com with GitHub. Choose **New Project**, then **Deploy from GitHub repo**, then `LNHS-Lost-Found`.
+2. Add a **Volume** to the service with mount path **`/data`**. The database and photos live there, so they survive restarts.
+3. In the service's **Variables** tab, add:
+   ```
+   JWT_SECRET=<a new long random text, not the one from your own .env>
+   DB_PATH=/data/lost_found.db
+   UPLOADS_DIR=/data/uploads
+   ADMIN_EMAIL=<the admin's email>
+   ADMIN_PASSWORD=<the admin's password, 6+ characters>
+   ```
+   Leave out `PORT` (Railway sets it) and `CORS_ORIGIN` (the site and the API share one address).
+   Leave out `EMAIL_USER` / `EMAIL_PASS`: Railway's free plan blocks Gmail's mail ports, so the approval email stays off.
+4. In **Settings, Networking**, choose **Generate Domain**. That `https://….up.railway.app` address is the website.
+5. In **Settings**, turn on **Serverless** so the app sleeps when nobody is using it and the free monthly credit lasts.
+
+Every start runs `seed:admin`, so the admin account from the variables always exists.
+After the first deploy you may delete `ADMIN_PASSWORD` (keep `ADMIN_EMAIL`); otherwise each restart
+sets the admin password back to that value.
+Each `git push` to `main` redeploys the site automatically.

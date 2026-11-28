@@ -4,8 +4,9 @@ const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
 
-// Absolute path, so it works no matter where the server is started from.
-const uploadsDir = path.join(__dirname, '..', 'uploads');
+// Where photos are saved. Change it with UPLOADS_DIR in .env (needed when hosting, e.g. /data/uploads).
+// Resolved to an absolute path, so it works no matter where the server is started from.
+const uploadsDir = path.resolve(__dirname, '..', process.env.UPLOADS_DIR || 'uploads');
 fs.mkdirSync(uploadsDir, { recursive: true });
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
