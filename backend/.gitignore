@@ -1,0 +1,6 @@
+# Files and folders to ignore in Git
+node_modules
+.env
+uploads/*
+!uploads/.gitkeep
+data/

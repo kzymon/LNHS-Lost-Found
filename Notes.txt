@@ -1,0 +1,14 @@
+To reset everything:
+1.Stop the server (Ctrl + C)
+
+2.In backend/data/ delete, 
+lost_found.db
+lost_found.db-wal
+lost_found.db-shm
+(Optional)
+
+3.backend/uploads/ but keep .gitkeep
+
+4.npm run seed:admin then npm start
+A new database be created and the admin is added back
+

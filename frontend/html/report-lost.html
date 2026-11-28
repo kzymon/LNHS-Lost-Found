@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
+  <title>Report Lost | Lawaan NHS Lost &amp; Found</title>
+  <link rel="icon" href="../assets/logo.png">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/api.js" defer></script>
+  <script src="../js/report.js" defer></script>
+</head>
+<body class="report-page">
+
+  <!-- Top navigation bar -->
+  <header class="navbar">
+    <a href="main.html" class="navbar-brand">
+      <img src="../assets/logo-sm.png" alt="" class="brand-logo" width="36" height="36" onerror="this.onerror=null;this.src='../assets/logo.png'">
+      <span class="brand-name">Lawaan NHS Lost &amp; Found</span>
+    </a>
+
+    <div class="navbar-user">
+      <span class="user-avatar"></span>
+      <span class="user-name">User</span>
+      <a href="login.html" class="btn-logout">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Logout
+      </a>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="container">
+    <section class="report-card">
+
+      <header class="report-head">
+        <span class="report-badge tone-lost"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        <div>
+          <h1 class="report-title">Submit Lost Item Details</h1>
+          <p class="report-sub">Tell us what you lost. We will look for a match as soon as it is saved.</p>
+        </div>
+      </header>
+
+      <form class="report-form" action="#" method="post" enctype="multipart/form-data">
+
+        <section class="form-card">
+          <h2 class="form-card-title">About the item</h2>
+          <p class="form-card-sub">The more detail you give, the easier it is to find a match.</p>
+
+          <div class="form-group">
+            <label for="itemName">Item Name</label>
+            <input type="text" id="itemName" name="itemName" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Select Category</label>
+            <select id="category" name="category" class="form-input" required>
+            <option value="" selected></option>
+            <option value="electronics">Electronics</option>
+            <option value="books">Books &amp; School Supplies</option>
+            <option value="clothing">Clothing</option>
+            <option value="accessories">Bags &amp; Accessories</option>
+            <option value="documents">ID &amp; Documents</option>
+            <option value="others">Others</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" class="form-input" rows="4"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="keywords">Keywords (comma separated)</label>
+            <input type="text" id="keywords" name="keywords" class="form-input" placeholder="e.g. black, calculator, casio">
+          </div>
+        </section>
+
+        <section class="form-card">
+          <h2 class="form-card-title">When and where</h2>
+          <p class="form-card-sub">Your best guess is fine.</p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="dateLost">Date lost</label>
+              <input type="date" id="dateLost" name="dateLost" class="form-input" aria-label="Date lost" required>
+            </div>
+
+            <div class="form-group">
+              <label for="location">Where did you lose it?</label>
+              <input type="text" id="location" name="location" class="form-input" required>
+            </div>
+          </div>
+        </section>
+
+      <section class="form-card">
+          <h2 class="form-card-title">Photo <span class="optional">(optional)</span></h2>
+          <p class="form-card-sub">A clear photo helps the admin check a match. Large photos are made smaller automatically.</p>
+          <div class="form-group photo-field">
+            <label for="photo" class="sr-only">Photo (optional)</label>
+            <input type="file" id="photo" name="photo" class="form-input" accept="image/*">
+            <div class="photo-preview" id="photoPreview" hidden></div>
+          </div>
+        </section>
+
+        <!-- Claim Verification Question -->
+        <fieldset class="verify-fieldset">
+          <legend>Claim Verification Question</legend>
+          <p class="form-hint">
+            Write a private question only the real owner can answer. Whoever finds your item must
+            answer it correctly before the admin reviews their claim. The answer is stored
+            encrypted and is never shown to anyone.
+          </p>
+
+          <div class="form-group">
+            <label for="verificationQuestion">Verification question</label>
+            <input type="text" id="verificationQuestion" name="verificationQuestion" class="form-input"
+                   minlength="10" maxlength="200" required autocomplete="off"
+                   placeholder="e.g. What sticker is attached to the back of your calculator?">
+          </div>
+
+          <div class="form-group">
+            <label for="verificationAnswer">Correct answer</label>
+            <input type="text" id="verificationAnswer" name="verificationAnswer" class="form-input"
+                   maxlength="100" required autocomplete="off" placeholder="Only you should know this">
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn-submit">Submit</button>
+
+      </form>
+
+    </section>
+  </main>
+
+</body>
+</html>
